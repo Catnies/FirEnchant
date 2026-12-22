@@ -1,0 +1,6 @@
+# M4 默认只读。隔离服开启测试模式后接管附魔台，祛魔将实际扣费。
+schema: 1
+read-only: true
+test-mode: false
+# inspect 可见的原版魔咒明细行数。设为 0 时只显示总数。
+inspect-max-lines: 8

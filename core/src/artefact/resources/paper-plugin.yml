@@ -1,0 +1,41 @@
+name: ArtefactEnchanted
+version: '${version}'
+main: cn.artefact.enchanted.ArtefactEnchanted
+api-version: '26.2'
+description: Artefact enchantment stations and Forge finished-item compatibility
+authors: [Souffle9387, Catnies, ChengZhiMeow]
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    XConomy:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: true
+      join-classpath: false
+    CraftEngine:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    NeigeItems:
+      load: BEFORE
+      required: false
+      join-classpath: false
+permissions:
+  artefactenchanted.station.use:
+    default: op
+  artefactenchanted.admin.status:
+    default: op
+  artefactenchanted.admin.validate:
+    default: op
+  artefactenchanted.admin.inspect:
+    default: op
+  artefactenchanted.admin.reload:
+    default: op
+  artefactenchanted.admin.test:
+    default: op

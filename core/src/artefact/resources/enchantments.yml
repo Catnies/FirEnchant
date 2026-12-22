@@ -1,0 +1,21 @@
+# 注册键使用 minecraft: 后面的部分。max 不能超过本服注册表等级。
+# categories 为合法成书类别。物品能否写入还需通过 equipment.yml。
+enchantments:
+  fire_aspect:    {name: 火焰附加, max: 1, categories: [melee]}
+  sharpness:      {name: 锋利, max: 4, categories: [melee]}
+  smite:          {name: 亡灵杀手, max: 4, categories: [melee]}
+  knockback:      {name: 击退, max: 2, categories: [melee]}
+  looting:        {name: 抢夺, max: 3, categories: [melee]}
+  unbreaking:     {name: 耐久, max: 3, categories: [melee, helmet, chestplate, pickaxe]}
+  protection:     {name: 保护, max: 3, categories: [helmet, chestplate]}
+  respiration:    {name: 水下呼吸, max: 3, categories: [helmet]}
+  aqua_affinity:  {name: 水下速掘, max: 1, categories: [helmet]}
+  thorns:         {name: 荆棘, max: 3, categories: [chestplate]}
+  efficiency:     {name: 效率, max: 5, categories: [pickaxe]}
+  fortune:        {name: 时运, max: 3, categories: [pickaxe]}
+  silk_touch:     {name: 精准采集, max: 1, categories: [pickaxe]}
+  mending:        {name: 经验修补, max: 1, categories: [pickaxe]}
+# 两种原版诅咒始终锁定。可追加其他注册键。自定义互斥为对称的二元组。
+locked: [vanishing_curse, binding_curse]
+conflicts: []
+# conflicts: [[sharpness, knockback]]

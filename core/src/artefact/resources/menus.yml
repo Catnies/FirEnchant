@@ -1,0 +1,46 @@
+# 两个菜单各 54 格，编号 0 到 53。同一菜单不可重号。移动只改 slot，不改逻辑键。
+# AUTO 使用实时物品或选中状态图标。可填写原版物品材质。name 可含 {text} 表示动态原标题。
+# input 为真实物品格。guide 是书桌输入提示，建议与对应 input 上下对齐。
+desk:
+  title: '女巫书桌  ·  魔咒工坊'
+  buttons:
+    inscribe: {slot: 1, icon: FEATHER, name: '铭刻'}
+    reduce: {slot: 2, icon: PRISMARINE_CRYSTALS, name: '降险'}
+    merge: {slot: 3, icon: BOOK, name: '合书'}
+    extract: {slot: 4, icon: GRINDSTONE, name: '祛魔'}
+    upgrade: {slot: 5, icon: AMETHYST_SHARD, name: '升级'}
+    expand: {slot: 6, icon: ECHO_SHARD, name: '拓展'}
+    spell-1: {slot: 9, icon: AUTO}
+    spell-2: {slot: 10, icon: AUTO}
+    spell-3: {slot: 11, icon: AUTO}
+    spell-4: {slot: 12, icon: AUTO}
+    spell-5: {slot: 13, icon: AUTO}
+    spell-6: {slot: 14, icon: AUTO}
+    spell-7: {slot: 15, icon: AUTO}
+    select-all: {slot: 16, icon: LIME_DYE}
+    deselect-all: {slot: 17, icon: RED_DYE}
+    input-1: {slot: 19, icon: AUTO}
+    input-2: {slot: 21, icon: AUTO}
+    input-3: {slot: 23, icon: AUTO}
+    result: {slot: 25, icon: AUTO}
+    cost: {slot: 31, icon: AUTO}
+    guide-1: {slot: 28, icon: AUTO}
+    guide-2: {slot: 30, icon: AUTO}
+    guide-3: {slot: 32, icon: AUTO}
+    confirm: {slot: 40, icon: EMERALD}
+    close: {slot: 49, icon: BARRIER, name: '收回物品并关闭'}
+table:
+  title: '附魔台  ·  抽书与重生'
+  buttons:
+    info: {slot: 4, icon: AUTO}
+    input: {slot: 13, icon: AUTO}
+    offer-1: {slot: 20, icon: AUTO}
+    offer-2: {slot: 22, icon: AUTO}
+    offer-3: {slot: 24, icon: AUTO}
+    refresh-melee: {slot: 19, icon: AUTO}
+    refresh-helmet: {slot: 21, icon: AUTO}
+    refresh-pickaxe: {slot: 23, icon: AUTO}
+    refresh-chestplate: {slot: 25, icon: AUTO}
+    cost: {slot: 31, icon: AUTO}
+    confirm: {slot: 40, icon: EMERALD}
+    close: {slot: 49, icon: BARRIER, name: '收回物品并关闭'}

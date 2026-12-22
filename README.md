@@ -4,7 +4,7 @@
 
 **[阅读开发方案](docs/DEVELOPMENT.zh-CN.md)** · [上游基线](https://github.com/Catnies/FirEnchant/commit/5974da62fe760a65fd989a2104e2e699f467e140) · [GPLv3](License.md)
 
-当前阶段为方案设计。以下保留 FirEnchant 原项目介绍、作者信息和使用说明。分支规划的功能尚未实现。
+当前分支提供 **0.5.5-M4.5 锻造成品槽位联调版**。请阅读 [Forge 试点与 ID 核对](docs/M4.5.zh-CN.md) 和 [工位操作](docs/M4.zh-CN.md)。裸 JAR 默认只读。隔离测试仅放行 AE 样品、NI iron_dagger 和合法的 Forge long_sword_starlight。祛魔会真实扣费。下方是 FirEnchant 的历史介绍、原作者信息和使用说明。
 
 ---
 
