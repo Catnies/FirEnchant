@@ -1,0 +1,113 @@
+# ID 必须包含来源。AE 样品、NI 铁制匕首和有合法 Forge 档案的璀璨星辰可试用。
+# 类别可增加，book 取 melee / helmet / chestplate / pickaxe。
+forge-starlight-enabled: true
+iron-dagger-pilot: {enabled: true, base: 1, cap: 2}
+categories:
+  sword:
+    book: melee
+    enchantable: true
+    expandable: true
+    enchantments: {sharpness: 4, smite: 4, knockback: 2, looting: 3, unbreaking: 3}
+  helmet:
+    book: helmet
+    enchantments: {protection: 3, unbreaking: 3, respiration: 3, aqua_affinity: 1}
+  chestplate:
+    book: chestplate
+    enchantments: {protection: 3, unbreaking: 3, thorns: 3}
+  pickaxe:
+    book: pickaxe
+    enchantments: {efficiency: 5, unbreaking: 3, fortune: 3, silk_touch: 1, mending: 1}
+items:
+  'ae:sword': {inherit: sword}
+  'ae:full': {inherit: sword}
+  'ae:curse': {inherit: sword}
+  'ae:helmet': {inherit: helmet}
+  'ae:over': {inherit: helmet}
+  'ae:chestplate': {inherit: chestplate}
+  'ae:pickaxe': {inherit: pickaxe}
+  # 仅对这件成品添加火焰附加 I，不改变其他剑和原版互斥。
+  'ni:long_sword_starlight': {inherit: sword, enchantments: {fire_aspect: 1}}
+  # 其他外部物品只读。按实际 ID 匹配，CE 保留自己的命名空间。
+  # 匕首以 NI 为主身份。底材是三叉戟，单独允许写入锋利。
+  'ni:iron_dagger': {inherit: sword, allow-only: {sharpness: 4, unbreaking: 3}, allow-incompatible: [sharpness]}
+  # 'ce:weapons:iron_dagger': {inherit: sword, allow-only: {unbreaking: 2}}
+# 修改已有行，勿重复同一 ID。下列字段也可在类别指定。
+# enchantable: false            禁新增、升级和拓展，保留正常祛魔
+# expandable: false             禁拓展
+# enchantments: {sharpness: 2}  单件补充或覆盖等级
+# allow-only: {unbreaking: 2}   完全替换列表，空表即全禁
+# deny: [looting]               从有效列表移除
+# allow-incompatible: [thorns]   只跳过原版材质适配，先在书类和装备列表中加入该咒
+# allow-pairs: [[sharpness, smite]]  只跳过该对原版互斥
+# conflicts: [[sharpness, knockback]] 额外禁止共存，自定义禁令优先
+
+# 与 Forge 联调表逐行对应。按 ni: 后的原始 ID 识别。登记本身不授予写权限。
+# dagger_iron 是锻造目录 ID，保留本地 iron_dagger 的原有试点，不合并。
+forge-managed:
+  'ni:chainmail_leggings_ashford': {name: '灰渡巡卫护腿', recipe: chainmail_leggings_ashford, target: armor_chainmail_leggings_ashford, rarity: rare, type: armor}
+  'ni:chainmail_boots_ashford': {name: '灰渡巡卫轻靴', recipe: chainmail_boots_ashford, target: armor_chainmail_boots_ashford, rarity: rare, type: armor}
+  'ni:chainmail_chestplate_ashford': {name: '灰渡巡卫锁甲', recipe: chainmail_chestplate_ashford, target: armor_chainmail_chestplate_ashford, rarity: rare, type: armor}
+  'ni:chainmail_helmet_ashford': {name: '灰渡巡卫锁链盔', recipe: chainmail_helmet_ashford, target: armor_chainmail_helmet_ashford, rarity: rare, type: armor}
+  'ni:plate_helmet_berserker': {name: '狂战士头盔', recipe: plate_helmet_berserker, target: armor_plate_helmet_berserker, rarity: exotic, type: armor}
+  'ni:plate_boots_berserker': {name: '狂战士战靴', recipe: plate_boots_berserker, target: armor_plate_boots_berserker, rarity: exotic, type: armor}
+  'ni:plate_leggings_berserker': {name: '狂战士护腿', recipe: plate_leggings_berserker, target: armor_plate_leggings_berserker, rarity: exotic, type: armor}
+  'ni:plate_chestplate_berserker': {name: '狂战士板甲', recipe: plate_chestplate_berserker, target: armor_plate_chestplate_berserker, rarity: exotic, type: armor}
+  'ni:plate_helmet_praetorian': {name: '禁卫铁壁头盔', recipe: plate_helmet_praetorian, target: armor_plate_helmet_praetorian, rarity: epic, type: armor}
+  'ni:plate_boots_praetorian': {name: '禁卫铁壁战靴', recipe: plate_boots_praetorian, target: armor_plate_boots_praetorian, rarity: epic, type: armor}
+  'ni:plate_leggings_praetorian': {name: '禁卫铁壁护腿', recipe: plate_leggings_praetorian, target: armor_plate_leggings_praetorian, rarity: epic, type: armor}
+  'ni:plate_chestplate_praetorian': {name: '禁卫铁壁板甲', recipe: plate_chestplate_praetorian, target: armor_plate_chestplate_praetorian, rarity: epic, type: armor}
+  'ni:lamellar_helmet_orcslayer': {name: '类兽人杀手头盔', recipe: lamellar_helmet_orcslayer, target: armor_lamellar_helmet_orcslayer, rarity: epic, type: armor}
+  'ni:lamellar_boots_orcslayer': {name: '类兽人杀手战靴', recipe: lamellar_boots_orcslayer, target: armor_lamellar_boots_orcslayer, rarity: epic, type: armor}
+  'ni:lamellar_leggings_orcslayer': {name: '类兽人杀手护腿', recipe: lamellar_leggings_orcslayer, target: armor_lamellar_leggings_orcslayer, rarity: epic, type: armor}
+  'ni:lamellar_chestplate_orcslayer': {name: '类兽人杀手胸甲', recipe: lamellar_chestplate_orcslayer, target: armor_lamellar_chestplate_orcslayer, rarity: epic, type: armor}
+  'ni:plate_helmet_crimsonwing': {name: '绯翼骑士头盔', recipe: plate_helmet_crimsonwing, target: armor_plate_helmet_crimsonwing, rarity: epic, type: armor}
+  'ni:plate_boots_crimsonwing': {name: '绯翼骑士战靴', recipe: plate_boots_crimsonwing, target: armor_plate_boots_crimsonwing, rarity: epic, type: armor}
+  'ni:plate_leggings_crimsonwing': {name: '绯翼骑士护腿', recipe: plate_leggings_crimsonwing, target: armor_plate_leggings_crimsonwing, rarity: epic, type: armor}
+  'ni:plate_chestplate_crimsonwing': {name: '绯翼骑士板甲', recipe: plate_chestplate_crimsonwing, target: armor_plate_chestplate_crimsonwing, rarity: epic, type: armor}
+  'ni:chainmail_leggings_redplume': {name: '赤羽旗卫护腿', recipe: chainmail_leggings_redplume, target: armor_chainmail_leggings_redplume, rarity: rare, type: armor}
+  'ni:chainmail_chestplate_redplume': {name: '赤羽旗卫锁甲', recipe: chainmail_chestplate_redplume, target: armor_chainmail_chestplate_redplume, rarity: rare, type: armor}
+  'ni:chainmail_helmet_redplume': {name: '赤羽旗卫锁链盔', recipe: chainmail_helmet_redplume, target: armor_chainmail_helmet_redplume, rarity: rare, type: armor}
+  'ni:heavy_helmet_gilded': {name: '金纹重骑头盔', recipe: heavy_helmet_gilded, target: armor_heavy_helmet_gilded, rarity: exotic, type: armor}
+  'ni:heavy_boots_gilded': {name: '金纹重骑战靴', recipe: heavy_boots_gilded, target: armor_heavy_boots_gilded, rarity: exotic, type: armor}
+  'ni:heavy_leggings_gilded': {name: '金纹重骑护腿', recipe: heavy_leggings_gilded, target: armor_heavy_leggings_gilded, rarity: exotic, type: armor}
+  'ni:heavy_chestplate_gilded': {name: '金纹重骑胸甲', recipe: heavy_chestplate_gilded, target: armor_heavy_chestplate_gilded, rarity: exotic, type: armor}
+  'ni:scalemail_helmet_iron': {name: '铁鳞卫戍头盔', recipe: scalemail_helmet_iron, target: armor_scalemail_helmet_iron, rarity: uncommon, type: armor}
+  'ni:scalemail_boots_iron': {name: '铁鳞卫戍战靴', recipe: scalemail_boots_iron, target: armor_scalemail_boots_iron, rarity: uncommon, type: armor}
+  'ni:scalemail_leggings_iron': {name: '铁鳞卫戍护腿', recipe: scalemail_leggings_iron, target: armor_scalemail_leggings_iron, rarity: uncommon, type: armor}
+  'ni:scalemail_chestplate_iron': {name: '铁鳞卫戍胸甲', recipe: scalemail_chestplate_iron, target: armor_scalemail_chestplate_iron, rarity: uncommon, type: armor}
+  'ni:lamellar_chestplate_knight': {name: '骑士步兵层甲', recipe: lamellar_chestplate_knight, target: armor_lamellar_chestplate_knight, rarity: uncommon, type: armor}
+  'ni:lamellar_boots_knight': {name: '骑士步兵战靴', recipe: lamellar_boots_knight, target: armor_lamellar_boots_knight, rarity: uncommon, type: armor}
+  'ni:lamellar_leggings_knight': {name: '骑士步兵护腿', recipe: lamellar_leggings_knight, target: armor_lamellar_leggings_knight, rarity: uncommon, type: armor}
+  'ni:lamellar_helmet_knight': {name: '骑士步兵铁盔', recipe: lamellar_helmet_knight, target: armor_lamellar_helmet_knight, rarity: uncommon, type: armor}
+  'ni:heavy_helmet_blacksteel': {name: '黑钢重卫头盔', recipe: heavy_helmet_blacksteel, target: armor_heavy_helmet_blacksteel, rarity: exotic, type: armor}
+  'ni:heavy_boots_blacksteel': {name: '黑钢重卫战靴', recipe: heavy_boots_blacksteel, target: armor_heavy_boots_blacksteel, rarity: exotic, type: armor}
+  'ni:heavy_leggings_blacksteel': {name: '黑钢重卫护腿', recipe: heavy_leggings_blacksteel, target: armor_heavy_leggings_blacksteel, rarity: exotic, type: armor}
+  'ni:heavy_chestplate_blacksteel': {name: '黑钢重卫胸甲', recipe: heavy_chestplate_blacksteel, target: armor_heavy_chestplate_blacksteel, rarity: exotic, type: armor}
+  'ni:spear_legion': {name: '制式步兵矛', recipe: spear_legion, target: spear_legion, rarity: uncommon, type: weapon}
+  'ni:spear_iron': {name: '制式长矛', recipe: spear_iron, target: spear_iron, rarity: uncommon, type: weapon}
+  'ni:spear_inquisitor': {name: '制裁者', recipe: spear_inquisitor, target: spear_inquisitor, rarity: epic, type: weapon}
+  'ni:mace_morningstar': {name: '刺锤', recipe: mace_morningstar, target: mace_morningstar, rarity: rare, type: weapon}
+  'ni:dagger_recurve': {name: '反曲匕首', recipe: dagger_recurve, target: dagger_recurve, rarity: uncommon, type: weapon}
+  'ni:claymore_lost': {name: '失落大剑', recipe: claymore_lost, target: claymore_lost, rarity: uncommon, type: weapon}
+  'ni:mace_inquisitor': {name: '审判官钉锤', recipe: mace_inquisitor, target: mace_inquisitor, rarity: epic, type: weapon}
+  'ni:rapier_church': {name: '教廷刺剑', recipe: rapier_church, target: church_rapier, rarity: uncommon, type: weapon}
+  'ni:warhammer_corona': {name: '日冕重锤', recipe: warhammer_corona, target: warhammer_corona, rarity: exotic, type: weapon}
+  'ni:dagger_poisoned': {name: '淬毒匕首', recipe: dagger_poisoned, target: dagger_poisoned, rarity: epic, type: weapon}
+  'ni:long_sword_starlight': {name: '璀璨星辰', recipe: long_sword_starlight, target: long_sword_starlight, rarity: exotic, type: weapon}
+  'ni:claymore_praetorian': {name: '禁卫大剑', recipe: claymore_praetorian, target: claymore_praetorian, rarity: uncommon, type: weapon}
+  'ni:warhammer_mithril': {name: '秘银战锤', recipe: warhammer_mithril, target: warhammer_mithril, rarity: uncommon, type: weapon}
+  'ni:long_sword_solis': {name: '索利斯佩剑', recipe: long_sword_solis, target: solis_long_sword, rarity: epic, type: weapon}
+  'ni:rapier_solis': {name: '索利斯刺剑', recipe: rapier_solis, target: rapier_solis, rarity: epic, type: weapon}
+  'ni:spear_solis': {name: '索利斯骑枪', recipe: spear_solis, target: spear_solis, rarity: epic, type: weapon}
+  'ni:rapier_thorn': {name: '致命荆刺', recipe: rapier_thorn, target: thorn_rapier, rarity: epic, type: weapon}
+  'ni:spear_bloodthorn': {name: '血棘之矛', recipe: spear_bloodthorn, target: spear_bloodthorn, rarity: exotic, type: weapon}
+  'ni:claymore_arbiter': {name: '裁决者', recipe: claymore_arbiter, target: claymore_arbiter, rarity: exotic, type: weapon}
+  'ni:long_sword_excalibur': {name: '誓约胜利之剑', recipe: long_sword_excalibur, target: excalibur_long_sword, rarity: exotic, type: weapon}
+  'ni:claymore_oath': {name: '誓言', recipe: claymore_oath, target: claymore_oath, rarity: exotic, type: weapon}
+  'ni:dagger_noble': {name: '贵族仪典匕首', recipe: dagger_noble, target: dagger_noble, rarity: epic, type: weapon}
+  'ni:dagger_iron': {name: '铁制匕首', recipe: dagger_iron, target: dagger_iron, rarity: rare, type: weapon}
+  'ni:claymore_iron': {name: '铁铸大剑', recipe: claymore_iron, target: claymore_iron, rarity: rare, type: weapon}
+  'ni:spear_silverlight': {name: '银辉骑枪', recipe: spear_silverlight, target: spear_silverlight, rarity: exotic, type: weapon}
+  'ni:long_sword_worn': {name: '陈旧长剑', recipe: long_sword_worn, target: worn_longsword, rarity: uncommon, type: weapon}
+  'ni:long_sword_knight': {name: '骑士长剑', recipe: test_only_longsword, target: knight_long_sword, rarity: uncommon, type: weapon}
+  'ni:claymore_obsidian': {name: '黑曜大剑', recipe: claymore_obsidian, target: claymore_obsidian, rarity: epic, type: weapon}

@@ -1,3 +1,13 @@
+# ArtefactEnchanted
+
+基于 [Catnies/FirEnchant](https://github.com/Catnies/FirEnchant) 的魔咒系统分支。计划将锻造结果与单件装备的附魔槽位关联，并把铭刻、降险、拓展和祛魔放到独立工位。
+
+**[阅读开发方案](docs/DEVELOPMENT.zh-CN.md)** · [上游基线](https://github.com/Catnies/FirEnchant/commit/5974da62fe760a65fd989a2104e2e699f467e140) · [GPLv3](License.md)
+
+当前分支提供 **0.5.5-M4.5 锻造成品槽位联调版**。请阅读 [Forge 试点与 ID 核对](docs/M4.5.zh-CN.md) 和 [工位操作](docs/M4.zh-CN.md)。裸 JAR 默认只读。隔离测试仅放行 AE 样品、NI iron_dagger 和合法的 Forge long_sword_starlight。祛魔会真实扣费。下方是 FirEnchant 的历史介绍、原作者信息和使用说明。
+
+---
+
 # Firenchant杉云附魔 ✨
 
 ![](https://img.shields.io/badge/%E6%94%AF%E6%8C%81%E7%89%88%E6%9C%AC-1.21.2--1.21.8-6772616) [![](https://img.shields.io/badge/%E6%8F%92%E4%BB%B6%E5%8F%91%E5%B8%83-MineBBS-6772616)](https://www.minebbs.com/resources/firenchant-eco.8479/) ![](https://img.shields.io/github/languages/code-size/Catnies/FirEnchant?label=代码大小) ![](https://img.shields.io/github/license/Catnies/FirEnchant?label=代码许可) 

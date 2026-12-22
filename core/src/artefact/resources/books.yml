@@ -1,0 +1,12 @@
+# 抽书权重为正整数。这里改抽取来源，装备禁用请改 equipment.yml。
+failure-bp: [2500, 6500]
+minimum-levels: [1, 15, 30]
+bookshelves: [0, 5, 15]
+costs: [1, 2, 3]
+pools:
+  melee: {sharpness: 4, smite: 3, unbreaking: 3, knockback: 2, looting: 1}
+  helmet: {protection: 4, unbreaking: 3, respiration: 2, aqua_affinity: 1}
+  pickaxe: {efficiency: 4, unbreaking: 3, fortune: 2, silk_touch: 1, mending: 1}
+  chestplate: {protection: 4, unbreaking: 3, thorns: 1}
+# 全局抽书等级上限，单咒还受 enchantments.yml 限制
+draw-max-level: 2

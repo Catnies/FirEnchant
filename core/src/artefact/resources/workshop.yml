@@ -1,0 +1,7 @@
+# M4 仅限隔离服。祛魔按选中项的原等级总和收取真实余额和经验点。
+money-per-level: 100
+points-per-level: 20
+removed-failure-bp: [2500, 6500]
+dust-reduce-bp: 500
+dust-floor-bp: 1000
+dust-max-uses: 5

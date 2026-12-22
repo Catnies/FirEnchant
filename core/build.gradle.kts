@@ -1,111 +1,80 @@
-import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
-import net.minecrell.pluginyml.paper.PaperPluginDescription
+import java.util.zip.ZipFile
 
-plugins {
-    alias(libs.plugins.pluginyml)
+plugins { java }
+
+java { toolchain.languageVersion.set(JavaLanguageVersion.of(25)) }
+repositories { mavenCentral() }
+
+// The upstream sources remain available for porting, outside the runtime classpath.
+sourceSets {
+    main {
+        java.setSrcDirs(listOf("src/artefact/java"))
+        resources.setSrcDirs(listOf("src/artefact/resources"))
+    }
+    test {
+        java.setSrcDirs(listOf("src/artefactTest/java"))
+        resources.setSrcDirs(listOf("src/artefactTest/resources"))
+    }
 }
 
+val leafHome = providers.gradleProperty("leafHome").orElse(providers.environmentVariable("LEAF_HOME"))
+val leafLibraries = files(provider {
+    val dir = rootProject.file(leafHome.orNull ?: error("Set -PleafHome=<Leaf 26.2 server directory> or LEAF_HOME"))
+    val jars = fileTree(dir.resolve("libraries")) {
+        include("**/leaf-api-26.2.build.105-alpha.jar", "**/brigadier-1.3.10.jar",
+                "**/adventure-*-5.2.0.jar", "**/examination-*-1.3.0.jar", "**/bungeecord-chat-*.jar",
+                "**/annotations-26.0.2-1.jar", "**/guava-33.6.0-jre.jar", "**/failureaccess-1.0.3.jar",
+                "**/jspecify-1.0.0.jar", "**/snakeyaml-2.6.jar", "**/gson-2.14.0.jar",
+                "**/slf4j-api-2.0.18.jar", "**/sqlite-jdbc-3.49.1.0.jar", "**/fastutil-8.5.19.jar")
+    }.files
+    require(jars.count { it.name.startsWith("leaf-api-") } == 1) { "Expected Leaf 26.2 build 105 libraries" }
+    jars
+})
 dependencies {
-    implementation(project(":api"))
-    implementation(project(":compatibility"))
-
-    // For test
-    testImplementation("io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT")
-    // Kotlin 标准库
-    testImplementation(kotlin("stdlib"))
-    // JUnit 5 依赖
-    testImplementation("org.junit.jupiter:junit-jupiter-api:5.9.1")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine:5.9.1")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-
+    compileOnly(leafLibraries)
+    testImplementation(leafLibraries)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.13.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.2")
 }
-
-tasks.test {
-    useJUnitPlatform() // 关键：使用 JUnit 5 平台
-    testLogging {
-        events("passed", "skipped", "failed")
-    }
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.compilerArgs.add("-Xlint:deprecation")
 }
-
-// 确保 plugin.yml 被正确处理
 tasks.processResources {
-    expand("version" to project.version)
+    val release = project.version.toString()
+    inputs.property("version", release)
+    filesMatching("paper-plugin.yml") { expand("version" to release) }
+}
+tasks.test {
+    useJUnitPlatform()
+    testLogging { events("passed", "skipped", "failed") }
+}
+tasks.jar {
+    archiveBaseName.set(rootProject.name)
+    from(rootProject.file("License.md")) { into("META-INF") }
+    manifest.attributes("paperweight-mappings-namespace" to "mojang")
+    isPreserveFileTimestamps = false
+    isReproducibleFileOrder = true
 }
 
-paper {
-    main = "top.catnies.firenchantkt.FirEnchantPlugin"
-    bootstrapper = "top.catnies.firenchantkt.FirEnchantBootstrapper"
-    loader = "top.catnies.firenchantkt.FirEnchantPluginLoader"
-    hasOpenClassloader = false
-    name = "FirEnchantKt"
-    prefix = "FirEnchant"
-    apiVersion = "1.21.4"
-    foliaSupported = true
-    load = BukkitPluginDescription.PluginLoadOrder.POSTWORLD // STARTUP  or POSTWORLD
-    authors = listOf("Catnies", "ChengZhiMeow")
-
-    generateLibrariesJson = false
-
-    serverDependencies {
-        register("PlaceholderAPI") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = true
-            joinClasspath = true
-        }
-
-        register("Nexo") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("Oraxen") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("Itemsadder") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("MythicMobs") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("CraftEngine") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-
-
-        register("EnchantmentSlots") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        // 声明插件依赖
-        register("Aiyatsbus") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("MythicChanger") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("CustomFishing") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
-        }
-        register("CustomCrops") {
-            load = PaperPluginDescription.RelativeLoadOrder.BEFORE
-            required = false
-            joinClasspath = true
+val pluginJar = tasks.jar.flatMap { it.archiveFile }
+val verifyPlugin = tasks.register("verifyPlugin") {
+    group = "verification"
+    inputs.file(pluginJar)
+    doLast {
+        ZipFile(pluginJar.get().asFile).use { zip ->
+            val names = zip.entries().asSequence().filterNot { it.isDirectory }.map { it.name }.toList()
+            require(names.distinct().size == names.size) { "Duplicate JAR entry" }
+            val resources = setOf("META-INF/MANIFEST.MF", "META-INF/License.md", "config.yml", "books.yml", "workshop.yml",
+                "equipment.yml", "enchantments.yml", "items.yml", "messages.yml", "menus.yml", "paper-plugin.yml")
+            require(names.containsAll(resources)) { "Missing plugin resource" }
+            require(names.all { it in resources || (it.startsWith("cn/artefact/enchanted/") && it.endsWith(".class")) }) {
+                "Unexpected material in AE plugin"
+            }
+            val descriptor = zip.getInputStream(zip.getEntry("paper-plugin.yml")).bufferedReader().use { it.readText() }
+            require("name: ArtefactEnchanted" in descriptor && "EnchantmentSlots" !in descriptor)
+            require("cn/artefact/enchanted/ArtefactEnchanted.class" in names)
         }
     }
-
 }
+tasks.check { dependsOn(verifyPlugin) }

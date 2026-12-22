@@ -1,0 +1,14 @@
+# 物品标识仍来自 AE 数据。改名不会改变身份。旧版材质可继续读取。
+prefix: '[AE 测试] '
+categories: {melee: 近战, helmet: 头盔, chestplate: 胸甲, pickaxe: 镐}
+samples: {sword: 铁剑, full: 满槽铁剑, helmet: 锁链盔, chestplate: 祛魔锁链胸甲, pickaxe: 铁镐, over: 超额锁链盔, curse: 消失诅咒铁剑}
+items:
+  blank:   {material: BOOK, name: '空白分类书 · {category}'}
+  written: {material: ENCHANTED_BOOK, name: '{title} · 失败率 {risk}'}
+  rune:    {material: PRISMARINE_SHARD, name: 保护符文}
+  dust:    {material: PRISMARINE_CRYSTALS, name: 魔咒尘}
+  upgrade: {material: AMETHYST_SHARD, name: 升级符文}
+  expand:  {material: ECHO_SHARD, name: 拓展符文}
+  reverse: {material: BOOK, name: 反转之书}
+  rebirth: {material: BOOK, name: 重生之书}
+book-stack: 64
